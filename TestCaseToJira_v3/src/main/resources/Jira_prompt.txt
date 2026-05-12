@@ -1,0 +1,58 @@
+Generate a JIRA bug report using the test case details below.
+
+Test Case Details:
+Title: {title}
+Steps: {step_content}
+Expected Result: {expected}
+Test Case ID: {case_id}
+Device: {platform}
+ASIN: {file_path}
+
+---
+
+PART 1 — Bug Title (first line of your response):
+
+Bug Title: [Feature/Component Name] - [What is actually wrong]
+
+Rules:
+- READ THE EXPECTED RESULT CAREFULLY.
+- If expected says "should NOT" or "shouldn't" → the bug is when it DOES happen.
+- If expected says "should" → the bug is when it DOESN'T happen.
+- Title must describe THE BUG, not the correct behavior.
+- No vague titles like "Issue with X" or "X not working".
+
+---
+
+PART 2 — Description body (after the Bug Title line):
+
+Output EXACTLY in this Jira wiki markup format. Do not add any extra sections or deviate from this structure:
+
+*Caught by:* https://testrail.p2r.amazon.dev/index.php?/cases/view/{case_id}
+*Found in ASIN:* {file_path}
+*Repro rate:* [Filled by tester]
+*Issue found in Platform:* {platform}
+*Device Specific (Yes/No):* [Filled by tester]
+*Issue specific to Capability:* [Filled by tester]
+*Test Account:* [Filled by tester]
+
+*Build & Device used:*
+[Filled by tester]
+
+*Steps to Reproduce:*
+* [Convert the test steps into clear, bullet-point actionable steps starting from launching the app]
+
+*Actual Result:* [Describe the bug — what actually happens that violates the expected result]
+
+*Expected Result:* [State what should happen — based on the Expected Result field above]
+
+*Attachments:* [Filled by tester]
+
+---
+
+Guidelines:
+- Output ONLY the Bug Title line followed by the description. No preamble, no extra commentary.
+- Use Jira wiki markup: *bold* for labels, bullet points with *.
+- Steps to Reproduce must be bullet points (* item), not numbered.
+- Actual Result and Expected Result must each be a single line starting with the bold label.
+- For negative test cases (expected says "should NOT"): Actual Result describes that the forbidden thing DID happen.
+- For positive test cases (expected says "should"): Actual Result describes that the expected thing did NOT happen.
